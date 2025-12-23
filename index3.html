@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Top Up Game</title>
+<style>
+body{
+  background:#0f1220;
+  color:#fff;
+  font-family:Arial;
+  text-align:center;
+}
+.box{
+  background:#1b1f3a;
+  width:350px;
+  margin:50px auto;
+  padding:20px;
+  border-radius:12px;
+}
+input, select, button{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+  border:none;
+}
+button{
+  background:#00ff99;
+  font-weight:bold;
+  cursor:pointer;
+}
+#msg{
+  margin-top:15px;
+  font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>TOP UP GAME</h2>
+
+  <input type="text" id="userid" placeholder="User ID / Player ID">
+
+  <select id="game" onchange="updateItem()">
+    <option value="roblox">Roblox</option>
+    <option value="ff">Free Fire</option>
+    <option value="ml">Mobile Legends</option>
+    <option value="pubg">PUBG Mobile</option>
+  </select>
+
+  <select id="item"></select>
+
+  <button onclick="topup()">TOP UP</button>
+
+  <div id="msg"></div>
+</div>
+
+<script>
+const msg = document.getElementById("msg");
+const itemSelect = document.getElementById("item");
+
+// Data top up per game
+const topupData = {
+  roblox: ["400 Robux","800 Robux","1600 Robux","2200 Robux"],
+  ff: ["86 Diamonds","172 Diamonds","258 Diamonds","344 Diamonds"],
+  ml: ["172 Diamonds","344 Diamonds","516 Diamonds","688 Diamonds"],
+  pubg: ["UC 60","UC 120","UC 180","UC 240"]
+};
+
+// Update item sesuai game
+function updateItem(){
+  const game = document.getElementById("game").value;
+  itemSelect.innerHTML = "";
+  topupData[game].forEach(v=>{
+    const o = document.createElement("option");
+    o.textContent = v;
+    itemSelect.appendChild(o);
+  });
+}
+
+// Inisialisasi dropdown pertama
+updateItem();
+
+// Fungsi top up dengan validasi ketat
+function topup(){
+  const userid = document.getElementById("userid").value.trim();
+
+  if(userid === ""){
+    msg.innerHTML = "⚠️ User ID belum diisi";
+    return;
+  }
+
+  // Cek angka
+  if(/^\d+$/.test(userid)){
+    // angka bebas panjang
+  } else {
+    // huruf minimal 3, maksimal 20
+    if(userid.length < 3 || userid.length > 20){
+      msg.innerHTML = "❌ User ID huruf harus 3–20 karakter";
+      return;
+    }
+    // huruf semua tapi tanpa vokal → ditolak
+    if(/^[a-zA-Z]+$/.test(userid) && !/[aiueoAIUEO]/.test(userid)){
+      msg.innerHTML = "❌ User ID tidak valid";
+      return;
+    }
+  }
+
+  // Simulasi loading & gagal
+  msg.innerHTML = "⏳ Memproses pembayaran...";
+  setTimeout(()=>{
+    msg.innerHTML = "⏳ Menghubungkan ke server...";
+  },1200);
+
+  setTimeout(()=>{
+    msg.innerHTML = "❌ PEMBAYARAN GAGAL<br>Silakan coba lagi nanti";
+  },2800);
+}
+</script>
+
+</body>
+</html>
